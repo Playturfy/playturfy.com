@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Critical stylesheet & font preconnects first for fastest mobile FCP/LCP -->
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -41,7 +41,7 @@
   <meta property="og:title" content="Turfy – Free Football Live Scoring &amp; Tournament App">
   <meta property="og:description"
     content="Score matches live, run tournaments, and track player stats. Free forever, no ads, works offline. For grassroots players, captains, and organizers.">
-  <meta property="og:image" content="https://www.playturfy.com/images/og-share.png">
+  <meta property="og:image" content="https://www.playturfy.com/images/og-share.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Turfy Football App - Score matches live, run tournaments, track stats">
@@ -54,7 +54,7 @@
   <meta name="twitter:title" content="Turfy – Free Football Live Scoring &amp; Tournament App">
   <meta name="twitter:description"
     content="Score matches live, run tournaments, and track player stats. Free forever, no ads, works offline.">
-  <meta name="twitter:image" content="https://www.playturfy.com/images/twitter-card.png">
+  <meta name="twitter:image" content="https://www.playturfy.com/images/twitter-card.png?v=2">
   <meta name="twitter:site" content="@PlayTurfy">
   <meta name="twitter:creator" content="@PlayTurfy">
 
@@ -174,7 +174,7 @@
     "@type": "Organization",
     "name": "Playturfy",
     "url": "https://www.playturfy.com/",
-    "logo": "https://www.playturfy.com/icons/icon-512.png",
+    "logo": "https://www.playturfy.com/icons/icon-512.png?v=2",
     "sameAs": [
       "https://www.facebook.com/share/1SPFLM9UzT/",
       "https://www.instagram.com/playturfy/",
@@ -666,6 +666,128 @@
               target="_blank" rel="noopener noreferrer" onclick="trackDownload('feature_stats')"
               class="btn btn-lime btn-sm" data-i18n="f3_btn">
               Track Your Stats →
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Friends Leaderboard & Head-to-Head Compare -->
+        <div class="feature-row reverse" id="friends-compare">
+          <div class="feature-card-media h2h-media">
+            <div class="h2h-widget" aria-label="Interactive Head-to-Head Player Comparison Preview">
+              <div class="h2h-top-bar">
+                <span class="h2h-badge">HEAD-TO-HEAD</span>
+                <div class="h2h-switch" role="tablist" aria-label="Sample matchups">
+                  <button type="button" class="h2h-tab active" data-h2h="0">Marcus vs Diego</button>
+                  <button type="button" class="h2h-tab" data-h2h="1">Lucas vs Kai</button>
+                </div>
+              </div>
+
+              <div class="h2h-players">
+                <div class="h2h-player">
+                  <div class="h2h-avatar lime" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="26" height="26">
+                      <path d="M12 6l3 2.5h6L24 6l6 4.5-2.5 5-3.5-1.5V30H12V14l-3.5 1.5L6 10.5 12 6z" fill="#C6F432" fill-opacity="0.18" stroke="#C6F432" stroke-width="1.8" stroke-linejoin="round"/>
+                      <text id="h2h-a1" x="18" y="23" text-anchor="middle" fill="#C6F432" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">9</text>
+                    </svg>
+                  </div>
+                  <div class="h2h-name" id="h2h-n1">Marcus</div>
+                  <div class="h2h-tag lime">YOU</div>
+                </div>
+                <div class="h2h-vs">VS</div>
+                <div class="h2h-player">
+                  <div class="h2h-avatar cyan" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="26" height="26">
+                      <path d="M12 6l3 2.5h6L24 6l6 4.5-2.5 5-3.5-1.5V30H12V14l-3.5 1.5L6 10.5 12 6z" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+                      <text id="h2h-a2" x="18" y="23" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">10</text>
+                    </svg>
+                  </div>
+                  <div class="h2h-name" id="h2h-n2">Diego</div>
+                  <div class="h2h-tag" id="h2h-u2">@diego_10</div>
+                </div>
+              </div>
+
+              <div class="h2h-chart" id="h2h-chart" aria-hidden="true">
+                <div class="h2h-col">
+                  <div class="h2h-bars">
+                    <span class="h2h-bar lime" id="h2h-bm1" style="height: 85%;"></span>
+                    <span class="h2h-bar cyan" id="h2h-bm2" style="height: 70%;"></span>
+                  </div>
+                  <span class="h2h-col-lbl">Matches</span>
+                </div>
+                <div class="h2h-col">
+                  <div class="h2h-bars">
+                    <span class="h2h-bar lime" id="h2h-bg1" style="height: 92%;"></span>
+                    <span class="h2h-bar cyan" id="h2h-bg2" style="height: 74%;"></span>
+                  </div>
+                  <span class="h2h-col-lbl">Goals</span>
+                </div>
+                <div class="h2h-col">
+                  <div class="h2h-bars">
+                    <span class="h2h-bar lime" id="h2h-ba1" style="height: 36%;"></span>
+                    <span class="h2h-bar cyan" id="h2h-ba2" style="height: 62%;"></span>
+                  </div>
+                  <span class="h2h-col-lbl">Assists</span>
+                </div>
+                <div class="h2h-col">
+                  <div class="h2h-bars">
+                    <span class="h2h-bar lime" id="h2h-bga1" style="height: 100%;"></span>
+                    <span class="h2h-bar cyan" id="h2h-bga2" style="height: 90%;"></span>
+                  </div>
+                  <span class="h2h-col-lbl">G+A</span>
+                </div>
+              </div>
+
+              <div class="h2h-rows">
+                <div class="h2h-stat-row">
+                  <span class="h2h-val lime" id="h2h-vg1">36</span>
+                  <span class="h2h-lbl">Goals</span>
+                  <span class="h2h-val" id="h2h-vg2">29</span>
+                </div>
+                <div class="h2h-stat-row">
+                  <span class="h2h-val" id="h2h-va1">6</span>
+                  <span class="h2h-lbl">Assists</span>
+                  <span class="h2h-val cyan" id="h2h-va2">14</span>
+                </div>
+                <div class="h2h-stat-row">
+                  <span class="h2h-val" id="h2h-vw1">52%</span>
+                  <span class="h2h-lbl">Win Rate</span>
+                  <span class="h2h-val cyan" id="h2h-vw2">61%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="feature-info">
+            <span class="section-tag">Feature #4</span>
+            <h3 class="feature-title">Friends Leaderboard &amp; Player Compare</h3>
+            <p class="feature-desc">Turn every weekly turf match into friendly rivalry. Add your squad, climb your private
+              leaderboard, and settle debates with live head-to-head stat graphs.</p>
+            <ul class="feature-list">
+              <li>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                </svg>
+                <span><strong>Live squad rankings:</strong> Filter friends by Goals, Assists, G+A, and Win %.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                </svg>
+                <span><strong>Head-to-head graphs:</strong> Compare any two friends side-by-side and share to WhatsApp.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                </svg>
+                <span><strong>1-tap match lineup:</strong> Quick-add friends into your team before kickoff in seconds.</span>
+              </li>
+            </ul>
+            <a href="https://play.google.com/store/apps/details?id=com.turfy.matchscorer&amp;referrer=utm_source=website%26utm_medium=feature_friends"
+              target="_blank" rel="noopener noreferrer" onclick="trackDownload('feature_friends')"
+              class="btn btn-lime btn-sm">
+              Compare With Friends Free →
             </a>
           </div>
         </div>
@@ -1249,6 +1371,44 @@
   </div>
 
   <script src="js/script.js?v=14" defer></script>
+  <script>
+    (function () {
+      var matchups = [
+        { a1: '9', n1: 'Marcus', a2: '10', n2: 'Diego', u2: '@diego_10', m1: 34, m2: 28, g1: 36, g2: 29, as1: 6, as2: 14, w1: 52, w2: 61 },
+        { a1: '11', n1: 'Lucas', a2: '7', n2: 'Kai', u2: '@kai_7', m1: 22, m2: 26, g1: 18, g2: 24, as1: 15, as2: 9, w1: 68, w2: 54 }
+      ];
+      var tabs = document.querySelectorAll('.h2h-tab');
+      if (!tabs.length) return;
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var d = matchups[Number(btn.getAttribute('data-h2h'))] || matchups[0];
+          var ga1 = d.g1 + d.as1, ga2 = d.g2 + d.as2;
+          var max = Math.max(d.m1, d.m2, d.g1, d.g2, d.as1, d.as2, ga1, ga2, 1);
+          document.getElementById('h2h-a1').textContent = d.a1;
+          document.getElementById('h2h-n1').textContent = d.n1;
+          document.getElementById('h2h-a2').textContent = d.a2;
+          document.getElementById('h2h-n2').textContent = d.n2;
+          document.getElementById('h2h-u2').textContent = d.u2;
+          document.getElementById('h2h-bm1').style.height = Math.round((d.m1 / max) * 100) + '%';
+          document.getElementById('h2h-bm2').style.height = Math.round((d.m2 / max) * 100) + '%';
+          document.getElementById('h2h-bg1').style.height = Math.round((d.g1 / max) * 100) + '%';
+          document.getElementById('h2h-bg2').style.height = Math.round((d.g2 / max) * 100) + '%';
+          document.getElementById('h2h-ba1').style.height = Math.round((d.as1 / max) * 100) + '%';
+          document.getElementById('h2h-ba2').style.height = Math.round((d.as2 / max) * 100) + '%';
+          document.getElementById('h2h-bga1').style.height = Math.round((ga1 / max) * 100) + '%';
+          document.getElementById('h2h-bga2').style.height = Math.round((ga2 / max) * 100) + '%';
+          document.getElementById('h2h-vg1').textContent = d.g1;
+          document.getElementById('h2h-vg2').textContent = d.g2;
+          document.getElementById('h2h-va1').textContent = d.as1;
+          document.getElementById('h2h-va2').textContent = d.as2;
+          document.getElementById('h2h-vw1').textContent = d.w1 + '%';
+          document.getElementById('h2h-vw2').textContent = d.w2 + '%';
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
