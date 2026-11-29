@@ -77,3 +77,16 @@ When an organizer creates a tournament in Turfy, the engine automatically config
 2. Tap the **Broadcast / Overlay** button on the match scoring screen and copy the generated URL.
 3. Open **OBS Studio**, **Streamlabs**, or **vMix** on your computer and add a **Browser Source** (`1920x1080`).
 4. Paste the Turfy URL. Every goal, card, half-time change, and timer update tapped on the phone updates live on the video stream.
+
+
+---
+
+## Friends Leaderboard & Head-to-Head Player Comparison
+
+Turfy includes a built-in social leaderboard and comparison system designed for grassroots squads and regular turf groups:
+
+- **Private Friends Leaderboard**: Automatically ranks you and your friends across **Goals**, **Assists**, **G+A (Goal Contributions)**, and **Win %**, with a live rank banner showing how many goals or points separate you from the next player ahead.
+- **Interactive Head-to-Head Stat Graphs**: Tap any friend (or pick any two friends on your leaderboard) to compare **Matches, Goals, Assists, G+A, and Win %** side-by-side with a grouped bar chart and win-bar breakdown.
+- **WhatsApp Banter Sharing**: Share head-to-head stat comparisons or your personal `@username` invite link directly to WhatsApp and group chats in one tap.
+- **1-Tap Quick Add Friends in Match Setup**: Captains can tap a horizontal **Quick Add Friends** strip during Player Setup to populate their match lineup in seconds without retyping names or searching usernames.
+- **Real-Time Friend Requests**: Incoming friend requests appear both in the Friends tab and in the unified Notifications center with instant Accept / Decline actions.

@@ -1,11 +1,11 @@
 {
-  "version": "1.6.5",
+  "version": "1.6.6",
   "forceUpdate": false,
   "updateUrl": "https://play.google.com/store/apps/details?id=com.turfy.matchscorer",
   "releaseNotes": [
-    "Redesigned Team Stats & Shareable Player Stats Card",
-    "Fixed Rematch button to keep exact squads and team details",
-    "Improved tournament multi-admin match locking, standings & reminders",
-    "Faster stats loading, cleaner notifications, and stability fixes"
+    "Much faster loading across Home, Stats, My Teams, Tournaments & Friends",
+    "Friends Leaderboard accurate stats, fixed @username search & Squad Posters",
+    "Redesigned dark-mode Team Setup, Tournament Settings & setup previews",
+    "Fixed club logos, banners, unwanted reminders & sign-in/sign-out reliability"
   ]
 }
