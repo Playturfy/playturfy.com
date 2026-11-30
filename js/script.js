@@ -1530,4 +1530,54 @@
     });
     updateCalculator(calcSlider.value || 28);
   }
+
+  // ── Lenis Smooth Scrolling (deferred, respects prefers-reduced-motion) ──
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const loadLenis = () => {
+      if (window.Lenis) {
+        initLenis();
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js';
+      s.async = true;
+      s.onload = initLenis;
+      document.head.appendChild(s);
+    };
+
+    const initLenis = () => {
+      if (typeof window.Lenis !== 'function' || window.__turfyLenis) return;
+      const lenis = new window.Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5,
+      });
+      window.__turfyLenis = lenis;
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Route same-page #anchor clicks cleanly through Lenis with fixed-header offset
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -72 });
+        });
+      });
+    };
+
+    if (document.readyState === 'complete') {
+      loadLenis();
+    } else {
+      window.addEventListener('load', loadLenis, { once: true });
+    }
+  }
 })();
