@@ -311,7 +311,7 @@
       <div class="eyebrow">All Set</div>
       <h1 id="success-title">Password updated</h1>
       <p id="success-body" class="subtitle">Your password has been changed. You can now sign in to Turfy with your new password.</p>
-      <a href="https://www.playturfy.com/app" class="btn">Open Turfy App</a>
+      <a href="https://www.playturfy.com" class="btn open-app-btn">Open Turfy App</a>
     </section>
 
     <!-- Error State -->
@@ -319,7 +319,7 @@
       <div class="eyebrow" style="color: var(--danger);">Link Expired</div>
       <h1>This link is no longer valid</h1>
       <p id="error-body" class="subtitle">Reset links expire after use or after a short time. Open the Turfy app and tap "Forgot password?" to request a fresh link.</p>
-      <a href="https://www.playturfy.com/app" class="btn">Open Turfy App</a>
+      <a href="https://www.playturfy.com" class="btn open-app-btn">Open Turfy App</a>
     </section>
   </main>
 
@@ -451,6 +451,16 @@
             : 'This link has expired. Please request a new reset link from the Turfy app.';
       }
     });
+
+    // Upgrade "Open Turfy App" buttons to Android intent:// with Play Store fallback
+    if (/Android/i.test(navigator.userAgent)) {
+      const intentUrl =
+        'intent://open#Intent;scheme=turfy;package=com.turfy.matchscorer;' +
+        'S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.turfy.matchscorer;end';
+      document.querySelectorAll('.open-app-btn').forEach((el) => {
+        el.setAttribute('href', intentUrl);
+      });
+    }
 
     init();
   </script>
