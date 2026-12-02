@@ -11,6 +11,7 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /admin/
 Disallow: /private/
+Disallow: /auth/
 Disallow: /.git/
 
 # OpenAI / ChatGPT Search & Browsing
@@ -56,6 +57,24 @@ User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
+Allow: /
+
+# DeepSeek AI
+User-agent: DeepSeekBot
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# DuckDuckGo AI & Amazon AI
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
 Allow: /
 
 # Sitemaps & Machine-Readable AI Documentation

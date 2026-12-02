@@ -2,7 +2,7 @@
 
 > Turfy (Playturfy) is a 100% free, ad-free, offline-first football match scorer, 3–32 team tournament bracket generator, player statistics tracker, and live OBS Studio scoreboard overlay app for Android.
 
-Turfy is built for grassroots players, team captains, and tournament organizers running 5v5, 6v6, 7v7 turf/society, futsal, and 11v11 leagues. Every feature is free forever with zero ads and full offline support with automatic cloud sync, including live pitch-side scoring, 3–32 team tournament brackets, Friends Leaderboards with head-to-head player comparison graphs, and a free OBS scoreboard overlay.
+Turfy is built for grassroots players, team captains, and tournament organizers running 5v5, 6v6, 7v7 turf/society, futsal, and 11v11 leagues. Every feature is free forever with zero ads and full offline support with automatic cloud sync, including live pitch-side scoring with custom match durations (2–180 minutes), 3–32 team tournament brackets, Friends Leaderboards with head-to-head player comparison graphs, shareable match/squad posters, and a free OBS scoreboard overlay.
 
 ## Core Pages
 
