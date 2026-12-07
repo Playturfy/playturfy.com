@@ -1,11 +1,11 @@
 {
-  "version": "1.6.6",
+  "version": "1.6.7",
   "forceUpdate": false,
   "updateUrl": "https://play.google.com/store/apps/details?id=com.turfy.matchscorer",
   "releaseNotes": [
-    "Much faster loading across Home, Stats, My Teams, Tournaments & Friends",
-    "Friends Leaderboard accurate stats, fixed @username search & Squad Posters",
-    "Redesigned dark-mode Team Setup, Tournament Settings & setup previews",
-    "Fixed club logos, banners, unwanted reminders & sign-in/sign-out reliability"
+    "Custom Match Minutes: Set any duration from 2 to 180 min with exact-second half-time",
+    "Smoother app-wide scrolling across feeds, leaderboards, and match history",
+    "New custom Turfy slash loader and direct turfy://open app links",
+    "Fixed a crash when starting a rematch from Match Summary"
   ]
 }
