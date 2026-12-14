@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Critical stylesheet & font preconnects first for fastest mobile FCP/LCP -->
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=20">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -708,12 +708,11 @@
               <div class="h2h-players">
                 <div class="h2h-player">
                   <div class="h2h-avatar lime" aria-hidden="true">
-                    <svg viewBox="0 0 36 36" width="26" height="26">
-                      <path d="M12 6l3 2.5h6L24 6l6 4.5-2.5 5-3.5-1.5V30H12V14l-3.5 1.5L6 10.5 12 6z" fill="#C6F432"
-                        fill-opacity="0.18" stroke="#C6F432" stroke-width="1.8" stroke-linejoin="round" />
-                      <text id="h2h-a1" x="18" y="23" text-anchor="middle" fill="#C6F432" font-size="11"
-                        font-weight="800" font-family="Plus Jakarta Sans, sans-serif">9</text>
-                    </svg>
+                    <picture class="h2h-jersey-pic">
+                      <source type="image/webp" srcset="assets/optimized/jersey.webp">
+                      <img src="assets/optimized/jersey.png" alt="" class="h2h-jersey-img" width="44" height="44" loading="lazy">
+                    </picture>
+                    <span class="h2h-jersey-num" id="h2h-a1">9</span>
                   </div>
                   <div class="h2h-name" id="h2h-n1">Marcus</div>
                   <div class="h2h-tag lime">YOU</div>
@@ -721,12 +720,11 @@
                 <div class="h2h-vs">VS</div>
                 <div class="h2h-player">
                   <div class="h2h-avatar cyan" aria-hidden="true">
-                    <svg viewBox="0 0 36 36" width="26" height="26">
-                      <path d="M12 6l3 2.5h6L24 6l6 4.5-2.5 5-3.5-1.5V30H12V14l-3.5 1.5L6 10.5 12 6z" fill="#38BDF8"
-                        fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round" />
-                      <text id="h2h-a2" x="18" y="23" text-anchor="middle" fill="#38BDF8" font-size="11"
-                        font-weight="800" font-family="Plus Jakarta Sans, sans-serif">10</text>
-                    </svg>
+                    <picture class="h2h-jersey-pic">
+                      <source type="image/webp" srcset="assets/optimized/jersey.webp">
+                      <img src="assets/optimized/jersey.png" alt="" class="h2h-jersey-img" width="44" height="44" loading="lazy">
+                    </picture>
+                    <span class="h2h-jersey-num" id="h2h-a2">10</span>
                   </div>
                   <div class="h2h-name" id="h2h-n2">Diego</div>
                   <div class="h2h-tag" id="h2h-u2">@diego_10</div>
@@ -875,8 +873,8 @@
                 <source type="image/avif" srcset="assets/optimized/profile.avif">
                 <source type="image/webp" srcset="assets/optimized/profile.webp">
                 <img src="assets/optimized/profile.png"
-                  alt="Turfy FIFA-Style Player Card, Monthly Rank Tiers and Trophy Cabinet"
-                  class="role-panel-img" width="240" height="508" loading="lazy">
+                  alt="Turfy FIFA-Style Player Card, Monthly Rank Tiers and Trophy Cabinet" class="role-panel-img"
+                  width="240" height="508" loading="lazy">
               </picture>
             </div>
           </div>

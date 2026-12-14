@@ -2304,24 +2304,62 @@ footer {
 }
 
 .h2h-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  position: relative;
+  width: 68px;
+  height: 68px;
   margin: 0 auto 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #141814;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
 }
 
-.h2h-avatar.lime {
-  color: var(--lime);
-  border: 1.5px solid var(--lime);
-}
-
+.h2h-avatar.lime,
 .h2h-avatar.cyan {
-  color: #38bdf8;
-  border: 1.5px solid #38bdf8;
+  border: none;
+  background: transparent;
+}
+
+.h2h-jersey-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.h2h-jersey-img,
+.feature-card-media:hover .h2h-jersey-img {
+  width: 64px !important;
+  height: 64px !important;
+  max-width: none !important;
+  object-fit: contain;
+  display: block;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45)) !important;
+}
+
+.h2h-jersey-num {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  z-index: 5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #111311 !important;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
 }
 
 .h2h-name {
