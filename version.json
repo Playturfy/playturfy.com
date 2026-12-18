@@ -1,11 +1,11 @@
 {
-  "version": "1.6.7",
+  "version": "1.6.9",
   "forceUpdate": false,
   "updateUrl": "https://play.google.com/store/apps/details?id=com.turfy.matchscorer",
   "releaseNotes": [
-    "Custom Match Minutes: Set any duration from 2 to 180 min with exact-second half-time",
-    "Smoother app-wide scrolling across feeds, leaderboards, and match history",
-    "New custom Turfy slash loader and direct turfy://open app links",
-    "Fixed a crash when starting a rematch from Match Summary"
+    "Monthly Season Ranks: Climb from Rookie to Legend with sculpted 3D rank medals",
+    "Trophy Cabinet: Unlock 50 career and squad missions and pin your top 5 trophies",
+    "Redesigned Shareable Player Card with jersey fonts, rank badge, and cleaner profile",
+    "Automatic teammate match crediting and smoother startup experience"
   ]
 }
