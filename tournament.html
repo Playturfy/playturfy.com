@@ -5,32 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tournament Hub – Turfy</title>
   <meta name="description" content="Live tournament standings, knockout bracket, match scores, and player stats powered by Turfy.">
-  <meta name="theme-color" content="#0A0C0A">
-  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+  <meta name="theme-color" content="#060806">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0A0C0A;
-      --card: #121512;
-      --surface: #161A16;
-      --surface-hover: #1C211C;
+      --bg: #060806;
+      --card: #101310;
+      --surface: #151915;
+      --surface-hover: #1B201B;
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --lime: #C5F82A;
       --lime-dim: rgba(197, 248, 42, 0.12);
       --text: #F4F7F4;
       --text-secondary: #B8BFB8;
-      --muted: #848D84;
+      --muted: #7F887F;
       --red: #EF4444;
       --amber: #EAB308;
       --green: #22C55E;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
     }
 
     *, *::before, *::after {
@@ -52,14 +49,9 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
       overflow-x: clip;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-    }
-
-    .mono {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
     }
 
     .container {
@@ -74,14 +66,14 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 12, 10, 0.94);
+      background: rgba(6, 8, 6, 0.95);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
     .topbar-inner {
-      height: 60px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -96,7 +88,7 @@
     }
 
     .brand-link img {
-      height: 28px;
+      height: 26px;
       width: auto;
       display: block;
     }
@@ -108,15 +100,15 @@
     }
 
     .btn-ghost {
-      background: var(--surface);
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      height: 36px;
-      padding: 0 13px;
+      border-radius: 8px;
+      height: 34px;
+      padding: 0 12px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -133,14 +125,14 @@
 
     .btn-lime {
       background: var(--lime);
-      color: #0A0C0A;
+      color: #060806;
       text-decoration: none;
       border: none;
-      border-radius: var(--radius-sm);
-      height: 38px;
-      padding: 0 16px;
+      border-radius: 8px;
+      height: 36px;
+      padding: 0 14px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -155,19 +147,23 @@
       opacity: 0.9;
     }
 
-    /* Hero Card */
+    /* Profile-Style Hero Card (matches Turfy App) */
     .hero-card {
-      margin-top: 20px;
+      margin-top: 18px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 10px;
       overflow: hidden;
     }
 
     .hero-banner {
       width: 100%;
-      height: 150px;
-      background: #141914;
+      height: 148px;
+      background-color: #0D110D;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
@@ -184,80 +180,74 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 12, 10, 0.1) 0%, rgba(18, 21, 18, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(6, 8, 6, 0.1) 0%, rgba(16, 19, 16, 0.78) 100%);
+      pointer-events: none;
     }
 
     .hero-body {
-      padding: 20px 22px;
+      padding: 0 20px 18px;
+      position: relative;
     }
 
-    .hero-card.has-banner .hero-body {
-      padding-top: 16px;
-    }
-
-    .hero-top {
+    .hero-emblem-row {
       display: flex;
-      align-items: center;
-      gap: 16px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: -38px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
     }
 
     .tourney-emblem {
-      width: 60px;
-      height: 60px;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--bg);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .tourney-emblem-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       background: var(--surface);
       border: 2px solid var(--lime);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
     }
 
-    .tourney-emblem img {
+    .tourney-emblem-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .hero-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .live-badge {
+    .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 6px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--lime-dim);
+      color: var(--lime);
+      border: 1px solid rgba(197, 248, 42, 0.28);
+      margin-bottom: 4px;
+    }
+
+    .status-badge.live {
+      background: rgba(239, 68, 68, 0.16);
       color: #FCA5A5;
-      font-weight: 600;
+      border-color: rgba(239, 68, 68, 0.4);
     }
 
     .live-dot {
@@ -268,7 +258,7 @@
     }
 
     .hero-title {
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1.2;
       font-weight: 700;
       color: var(--text);
@@ -276,28 +266,36 @@
       word-break: break-word;
     }
 
-    .hero-organizer {
-      margin-top: 4px;
+    .hero-sub {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    /* KPI Strip */
-    .kpi-grid {
-      margin-top: 18px;
-      padding-top: 16px;
+    .hero-sub-dot {
+      opacity: 0.45;
+    }
+
+    /* Clean KPI Strip (no nested cards, crisp hairline dividers) */
+    .kpi-strip {
+      margin-top: 16px;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
     }
 
-    .kpi-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+    .kpi-cell {
+      padding: 14px 12px 2px 0;
       min-width: 0;
+    }
+
+    .kpi-cell + .kpi-cell {
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
     }
 
     .kpi-label {
@@ -322,13 +320,13 @@
       color: var(--lime);
     }
 
-    /* Registration & Champion Banners */
+    /* Registration & Champion Strips */
     .join-banner {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 8px;
       background: var(--surface);
-      border: 1px solid rgba(197, 248, 42, 0.3);
+      border: 1px solid rgba(197, 248, 42, 0.28);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -338,14 +336,14 @@
 
     .join-banner-copy strong {
       display: block;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--text);
     }
 
     .join-banner-copy span {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -357,9 +355,9 @@
     }
 
     .champion-banner {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 8px;
       background: var(--surface);
       border: 1px solid rgba(197, 248, 42, 0.35);
       display: flex;
@@ -368,69 +366,65 @@
     }
 
     .champion-label {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--lime);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .champion-name {
       font-size: 16px;
       font-weight: 700;
       color: var(--text);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
-    /* Navigation Tabs */
+    /* Underline Navigation Tabs (matches Turfy App) */
     .tabs-bar {
       position: sticky;
-      top: 60px;
+      top: 58px;
       z-index: 30;
-      background: rgba(10, 12, 10, 0.96);
+      background: rgba(6, 8, 6, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .tabs-inner {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-      padding: 8px 0;
     }
 
     .tab-btn {
       background: transparent;
       color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      height: 38px;
-      padding: 0 10px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      height: 44px;
+      padding: 0 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      transition: color 140ms ease, border-color 140ms ease;
     }
 
     .tab-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.03);
     }
 
     .tab-btn.active {
-      background: var(--surface);
       color: var(--lime);
-      border-color: rgba(197, 248, 42, 0.28);
+      border-bottom-color: var(--lime);
       font-weight: 600;
     }
 
-    /* Layout Grids */
+    /* Content Grids */
     .tab-panel {
       margin-top: 18px;
     }
@@ -438,29 +432,29 @@
     .section-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
     .overview-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: 16px;
+      gap: 14px;
       align-items: start;
     }
 
     .stats-two-col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       align-items: start;
     }
 
     .section-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
+      border-radius: 10px;
+      padding: 16px 18px;
       min-width: 0;
     }
 
@@ -474,7 +468,7 @@
 
     .section-title {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -490,7 +484,7 @@
     .crest {
       width: 28px;
       height: 28px;
-      border-radius: 7px;
+      border-radius: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       display: inline-flex;
@@ -505,9 +499,9 @@
     }
 
     .crest.lg {
-      width: 40px;
-      height: 40px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       font-size: 13px;
     }
 
@@ -551,7 +545,7 @@
 
     table.standings th:first-child {
       text-align: center;
-      width: 30px;
+      width: 28px;
     }
 
     table.standings th:nth-child(2) {
@@ -582,7 +576,7 @@
       text-align: left;
       font-family: inherit;
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       width: 100%;
       max-width: 0;
     }
@@ -602,19 +596,19 @@
 
     table.standings td.pts-cell {
       color: var(--lime);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .rank-qual {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
       background: var(--lime-dim);
       color: var(--lime);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 11px;
     }
 
@@ -626,8 +620,8 @@
     }
 
     .form-dot {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       border-radius: 4px;
       font-size: 10px;
       font-weight: 600;
@@ -650,13 +644,13 @@
 
     .match-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 78px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       min-width: 0;
     }
 
@@ -702,8 +696,8 @@
       font-variant-numeric: tabular-nums;
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 6px;
-      border-radius: var(--radius-sm);
+      padding: 6px;
+      border-radius: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
@@ -768,7 +762,7 @@
     .bracket-match {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       overflow: hidden;
     }
 
@@ -846,7 +840,7 @@
       padding: 10px 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       min-width: 0;
     }
 
@@ -885,15 +879,22 @@
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--lime);
       flex-shrink: 0;
+    }
+
+    .discipline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
     }
 
     .empty-note {
       font-size: 13px;
       color: var(--muted);
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
     /* Teams Grid */
@@ -906,11 +907,11 @@
     .team-tile {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px;
+      gap: 11px;
+      padding: 11px 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       min-width: 0;
     }
 
@@ -942,7 +943,7 @@
       background: linear-gradient(90deg, var(--surface) 25%, #1D221D 50%, var(--surface) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite linear;
-      border-radius: var(--radius-md);
+      border-radius: 8px;
     }
 
     @keyframes shimmer {
@@ -956,9 +957,9 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(10, 12, 10, 0.96);
+      background: rgba(6, 8, 6, 0.96);
       border-top: 1px solid var(--border);
-      padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 11px 0 calc(11px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -990,13 +991,13 @@
 
     .btn-play-sm {
       background: #FFFFFF;
-      color: #0A0C0A;
+      color: #060806;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      height: 38px;
-      padding: 0 14px;
-      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -1006,9 +1007,7 @@
 
     /* Tablet & Mobile Responsive */
     @media (max-width: 860px) {
-      .overview-grid {
-        grid-template-columns: 1fr;
-      }
+      .overview-grid,
       .stats-two-col {
         grid-template-columns: 1fr;
       }
@@ -1019,41 +1018,51 @@
         padding: 0 14px;
       }
       .topbar-inner {
-        height: 54px;
+        height: 52px;
       }
       .tabs-bar {
-        top: 54px;
+        top: 52px;
       }
       .hero-card {
-        margin-top: 14px;
+        margin-top: 12px;
       }
       .hero-banner {
-        height: 112px;
+        height: 110px;
       }
       .hero-body {
-        padding: 16px;
+        padding: 0 14px 16px;
+      }
+      .hero-emblem-row {
+        margin-top: -30px;
       }
       .tourney-emblem {
-        width: 50px;
-        height: 50px;
+        width: 60px;
+        height: 60px;
       }
       .hero-title {
         font-size: 20px;
       }
-      .kpi-grid {
+      .kpi-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
       }
-      .kpi-item {
-        padding: 10px 12px;
+      .kpi-cell {
+        padding: 12px 8px 6px 0;
+      }
+      .kpi-cell:nth-child(3) {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .kpi-cell:nth-child(4) {
+        border-top: 1px solid var(--border);
       }
       .kpi-value {
         font-size: 18px;
       }
       .tab-btn {
-        font-size: 12px;
-        height: 36px;
-        padding: 0 6px;
+        font-size: 12.5px;
+        height: 42px;
+        padding: 0 4px;
       }
       .section-card {
         padding: 14px;
@@ -1067,7 +1076,7 @@
         font-size: 12px;
       }
       .match-row {
-        grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
         gap: 8px;
         padding: 10px;
       }
@@ -1111,13 +1120,17 @@
 
   <main id="appRoot">
     <div class="container">
-      <div class="hero-card" style="padding: 20px;">
-        <div class="skeleton-box" style="height: 60px; width: 65%; margin-bottom: 16px;"></div>
-        <div class="kpi-grid" style="margin-top: 0; border-top: none; padding-top: 0;">
-          <div class="skeleton-box" style="height: 62px;"></div>
-          <div class="skeleton-box" style="height: 62px;"></div>
-          <div class="skeleton-box" style="height: 62px;"></div>
-          <div class="skeleton-box" style="height: 62px;"></div>
+      <div class="hero-card">
+        <div class="hero-banner"></div>
+        <div class="hero-body" style="padding-top: 16px;">
+          <div class="skeleton-box" style="height: 28px; width: 55%; margin-bottom: 10px;"></div>
+          <div class="skeleton-box" style="height: 16px; width: 35%; margin-bottom: 18px;"></div>
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="skeleton-box" style="height: 44px;"></div></div>
+            <div class="kpi-cell"><div class="skeleton-box" style="height: 44px;"></div></div>
+            <div class="kpi-cell"><div class="skeleton-box" style="height: 44px;"></div></div>
+            <div class="kpi-cell"><div class="skeleton-box" style="height: 44px;"></div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1543,6 +1556,12 @@
           if (orderedStages.indexOf(k) === -1) orderedStages.push(k);
         });
 
+        var statusLabel = 'Setup';
+        if (liveMatches.length) statusLabel = liveMatches.length + ' Live';
+        else if (champion || String(t.status || '').toLowerCase() === 'completed') statusLabel = 'Completed';
+        else if (completedCount > 0) statusLabel = 'Ongoing';
+        else if (matches.length > 0) statusLabel = 'Scheduled';
+
         return {
           t: t,
           teams: teams,
@@ -1555,7 +1574,8 @@
           stats: stats,
           champion: champion,
           knockoutGroups: knockoutGroups,
-          orderedStages: orderedStages
+          orderedStages: orderedStages,
+          statusLabel: statusLabel
         };
       }
 
@@ -1572,28 +1592,32 @@
 
         var emblemHtml = tourneyLogo
           ? '<img src="' + esc(tourneyLogo) + '" alt="' + esc(t.name || 'Tournament') + '">'
-          : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5F82A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
+          : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5F82A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
 
         var heroHtml = '<div class="container">' +
-          '<section class="hero-card' + (tourneyBanner ? ' has-banner' : '') + '">' +
-            (tourneyBanner ? '<div class="hero-banner"><img src="' + esc(tourneyBanner) + '" alt="' + esc(t.name || 'Banner') + '"></div>' : '') +
+          '<section class="hero-card">' +
+            '<div class="hero-banner">' +
+              (tourneyBanner ? '<img src="' + esc(tourneyBanner) + '" alt="' + esc(t.name || 'Banner') + '">' : '') +
+            '</div>' +
             '<div class="hero-body">' +
-              '<div class="hero-top">' +
-                '<div class="tourney-emblem">' + emblemHtml + '</div>' +
-                '<div class="hero-info">' +
-                  '<div class="hero-meta-row">' +
-                    '<span class="meta-pill">' + esc(s.isKnockout ? 'Knockout Cup' : 'Groups & Finals') + '</span>' +
-                    (s.liveMatches.length ? '<span class="live-badge"><span class="live-dot"></span>' + s.liveMatches.length + ' Live</span>' : '') +
-                  '</div>' +
-                  '<h1 class="hero-title">' + esc(t.name || 'Turfy Tournament') + '</h1>' +
-                  '<div class="hero-organizer">Organized by ' + esc(t.organizerName || 'Organizer') + '</div>' +
-                '</div>' +
+              '<div class="hero-emblem-row">' +
+                '<div class="tourney-emblem"><div class="tourney-emblem-inner">' + emblemHtml + '</div></div>' +
+                '<span class="status-badge' + (s.liveMatches.length ? ' live' : '') + '">' +
+                  (s.liveMatches.length ? '<span class="live-dot"></span>' : '') +
+                  esc(s.statusLabel) +
+                '</span>' +
               '</div>' +
-              '<div class="kpi-grid">' +
-                '<div class="kpi-item"><div class="kpi-label">Teams</div><div class="kpi-value">' + s.teams.length + (maxTeams && maxTeams !== s.teams.length ? '/' + maxTeams : '') + '</div></div>' +
-                '<div class="kpi-item"><div class="kpi-label">Matches</div><div class="kpi-value">' + s.completedCount + '/' + s.matches.length + '</div></div>' +
-                '<div class="kpi-item"><div class="kpi-label">Total goals</div><div class="kpi-value accent">' + s.stats.goalsTotal + '</div></div>' +
-                '<div class="kpi-item"><div class="kpi-label">Goals / match</div><div class="kpi-value">' + avgGoals + '</div></div>' +
+              '<h1 class="hero-title">' + esc(t.name || 'Turfy Tournament') + '</h1>' +
+              '<div class="hero-sub">' +
+                '<span>' + esc(s.isKnockout ? 'Knockout Cup' : 'Groups + Finals') + '</span>' +
+                '<span class="hero-sub-dot">•</span>' +
+                '<span>Organized by ' + esc(t.organizerName || 'Organizer') + '</span>' +
+              '</div>' +
+              '<div class="kpi-strip">' +
+                '<div class="kpi-cell"><div class="kpi-label">Teams</div><div class="kpi-value">' + s.teams.length + (maxTeams && maxTeams !== s.teams.length ? '/' + maxTeams : '') + '</div></div>' +
+                '<div class="kpi-cell"><div class="kpi-label">Matches</div><div class="kpi-value">' + s.completedCount + '/' + s.matches.length + '</div></div>' +
+                '<div class="kpi-cell"><div class="kpi-label">Total goals</div><div class="kpi-value accent">' + s.stats.goalsTotal + '</div></div>' +
+                '<div class="kpi-cell"><div class="kpi-label">Goals / match</div><div class="kpi-value">' + avgGoals + '</div></div>' +
               '</div>' +
               (isOpenForRegistration
                 ? '<div class="join-banner">' +
@@ -1748,8 +1772,8 @@
             '<div class="section-card">' +
               '<div class="section-head"><h2 class="section-title">Discipline</h2><span class="section-meta">Cards</span></div>' +
               '<div class="stats-two-col">' +
-                '<div class="kpi-item"><div class="kpi-label">Yellow cards</div><div class="kpi-value" style="color:var(--amber)">' + s.stats.yellowTotal + '</div></div>' +
-                '<div class="kpi-item"><div class="kpi-label">Red cards</div><div class="kpi-value" style="color:var(--red)">' + s.stats.redTotal + '</div></div>' +
+                '<div class="discipline-box"><div class="kpi-label">Yellow cards</div><div class="kpi-value" style="color:var(--amber)">' + s.stats.yellowTotal + '</div></div>' +
+                '<div class="discipline-box"><div class="kpi-label">Red cards</div><div class="kpi-value" style="color:var(--red)">' + s.stats.redTotal + '</div></div>' +
               '</div>' +
             '</div>' +
             '<div class="section-card">' +
