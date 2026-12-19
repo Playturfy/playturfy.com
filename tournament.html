@@ -73,7 +73,7 @@
     }
 
     .topbar-inner {
-      height: 52px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,7 +88,7 @@
     }
 
     .brand-link img {
-      height: 24px;
+      height: 36px;
       width: auto;
       display: block;
     }
@@ -229,17 +229,17 @@
     }
 
     .tourney-emblem {
-      width: 56px;
-      height: 56px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: var(--bg);
-      padding: 2px;
+      padding: 3px;
       flex-shrink: 0;
     }
 
     .hero-card.has-banner .tourney-emblem {
-      width: 68px;
-      height: 68px;
+      width: 82px;
+      height: 82px;
       padding: 3px;
     }
 
@@ -405,7 +405,7 @@
     /* Sticky Main Underline Tabs */
     .tabs-bar {
       position: sticky;
-      top: 52px;
+      top: 64px;
       z-index: 30;
       background: rgba(6, 8, 6, 0.96);
       backdrop-filter: blur(10px);
@@ -1183,6 +1183,163 @@
       color: var(--text);
     }
 
+    /* Charts & Graphs */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hbar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 145px) minmax(0, 1fr) 40px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hbar-team {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hbar-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hbar-track {
+      height: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .hbar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: #364236;
+    }
+
+    .hbar-fill.lead {
+      background: var(--lime);
+    }
+
+    .hbar-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .hbar-val.lead {
+      color: var(--lime);
+    }
+
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .donut-wrap {
+      width: 136px;
+      height: 136px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .donut-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+
     /* Discipline Card with Real Yellow / Red Card SVGs */
     .discipline-grid {
       display: grid;
@@ -1355,6 +1512,7 @@
     @media (max-width: 980px) {
       .overview-grid,
       .stats-grid,
+      .charts-grid,
       .match-grid {
         grid-template-columns: 1fr;
       }
@@ -1370,10 +1528,13 @@
         padding-right: 14px;
       }
       .topbar-inner {
-        height: 48px;
+        height: 56px;
+      }
+      .brand-link img {
+        height: 30px;
       }
       .tabs-bar {
-        top: 48px;
+        top: 56px;
       }
       .hero-card {
         margin-top: 12px;
@@ -1392,8 +1553,19 @@
       }
       .tourney-emblem,
       .hero-card.has-banner .tourney-emblem {
-        width: 52px;
-        height: 52px;
+        width: 60px;
+        height: 60px;
+      }
+      .hbar-row {
+        grid-template-columns: minmax(0, 115px) minmax(0, 1fr) 32px;
+        gap: 8px;
+      }
+      .donut-layout {
+        gap: 14px;
+      }
+      .donut-wrap {
+        width: 114px;
+        height: 114px;
       }
       .hero-title {
         font-size: 18px;
@@ -1550,6 +1722,8 @@
         attack: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
         shield: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
         cards: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="11" height="16" rx="2"/><path d="M17 7h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7"/></svg>',
+        chart: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>',
+        donut: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>',
         teams: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
         yellowCard: '<svg width="20" height="26" viewBox="0 0 20 26" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="3" fill="#EAB308" stroke="rgba(255,255,255,0.22)" stroke-width="1"/></svg>',
         redCard: '<svg width="20" height="26" viewBox="0 0 20 26" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="3" fill="#EF4444" stroke="rgba(255,255,255,0.22)" stroke-width="1"/></svg>'
@@ -1945,6 +2119,139 @@
         '</div>';
       }
 
+      function shortRoundLabel(name) {
+        var r = String(name || '');
+        if (r === 'Round of 32') return 'R32';
+        if (r === 'Round of 16') return 'R16';
+        if (r === 'Quarterfinals') return 'QF';
+        if (r === 'Semifinals') return 'SF';
+        if (r === 'Final') return 'Final';
+        if (r.indexOf('Group ') === 0) return 'Grp ' + r.slice(6);
+        return r.length > 8 ? r.slice(0, 7) + '…' : r;
+      }
+
+      function renderGoalsByRoundChart(s) {
+        var data = s.allRounds.map(function (r) {
+          var list = s.roundMap[r] || [];
+          var goals = 0;
+          list.forEach(function (m) {
+            var st = String(m.status || '').toLowerCase();
+            if (st === 'completed' || st === 'live') {
+              goals += totalScoreA(m) + totalScoreB(m);
+            }
+          });
+          return { label: shortRoundLabel(r), full: r, goals: goals };
+        });
+
+        if (!data.length) {
+          return '<div class="section-card">' +
+            '<div class="section-head"><div class="section-title-group">' + ICONS.chart + '<h2 class="section-title">Goals by round</h2></div><span class="section-meta">Timeline</span></div>' +
+            '<div class="empty-note">Round goal distribution appears once matches are scheduled.</div>' +
+          '</div>';
+        }
+
+        var maxVal = Math.max.apply(null, data.map(function (d) { return d.goals; }).concat([4]));
+        var W = 540, H = 176, padL = 26, padR = 12, padT = 22, padB = 30;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var step = plotW / data.length;
+        var barW = Math.min(38, Math.max(14, step * 0.48));
+
+        var gridSvg = [0, 0.5, 1].map(function (t) {
+          var y = padT + plotH * (1 - t);
+          var v = Math.round(maxVal * t);
+          return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>' +
+            '<text x="' + (padL - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="#7C857C" font-size="10" font-family="JetBrains Mono, monospace">' + v + '</text>';
+        }).join('');
+
+        var peakGoals = Math.max.apply(null, data.map(function (d) { return d.goals; }));
+        var barsSvg = data.map(function (d, i) {
+          var cx = padL + step * i + step / 2;
+          var h = maxVal > 0 ? (d.goals / maxVal) * plotH : 0;
+          var bh = d.goals > 0 ? Math.max(4, h) : 2;
+          var y = padT + plotH - bh;
+          var isPeak = d.goals > 0 && d.goals === peakGoals;
+          var fill = isPeak ? '#C5F82A' : (d.goals > 0 ? '#2D382D' : '#191E19');
+          var stroke = isPeak ? 'none' : 'rgba(255,255,255,0.12)';
+          return '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + fill + '" stroke="' + stroke + '"/>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + (isPeak ? '#C5F82A' : '#B4BCB4') + '" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">' + d.goals + '</text>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#7C857C" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">' + esc(d.label) + '</text>';
+        }).join('');
+
+        return '<div class="section-card">' +
+          '<div class="section-head"><div class="section-title-group">' + ICONS.chart + '<h2 class="section-title">Goals by round</h2></div><span class="section-meta">' + s.stats.goalsTotal + ' total</span></div>' +
+          '<div class="chart-svg-wrap"><svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Goals scored per round">' + gridSvg + barsSvg + '</svg></div>' +
+        '</div>';
+      }
+
+      function renderOutcomesDonut(s) {
+        var total = s.matches.length;
+        var decisive = 0, draws = 0, remaining = 0;
+        s.matches.forEach(function (m) {
+          var st = String(m.status || '').toLowerCase();
+          if (st === 'completed') {
+            if (matchWinnerId(m)) decisive++;
+            else draws++;
+          } else {
+            remaining++;
+          }
+        });
+        var played = decisive + draws;
+        var pct = total > 0 ? Math.round((played / total) * 100) : 0;
+        var R = 50, C = 2 * Math.PI * R;
+        var lenDec = total > 0 ? (decisive / total) * C : 0;
+        var lenDrw = total > 0 ? (draws / total) * C : 0;
+
+        var svg = '<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Tournament progress">' +
+          '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="#1B211B" stroke-width="11"/>' +
+          (lenDec > 0 ? '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="#C5F82A" stroke-width="11" stroke-dasharray="' + lenDec.toFixed(2) + ' ' + C.toFixed(2) + '" transform="rotate(-90 60 60)"/>' : '') +
+          (lenDrw > 0 ? '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="#6E7A6E" stroke-width="11" stroke-dasharray="' + lenDrw.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-lenDec).toFixed(2) + '" transform="rotate(-90 60 60)"/>' : '') +
+        '</svg>';
+
+        return '<div class="section-card">' +
+          '<div class="section-head"><div class="section-title-group">' + ICONS.donut + '<h2 class="section-title">Match progress</h2></div><span class="section-meta">' + played + '/' + total + '</span></div>' +
+          '<div class="donut-layout">' +
+            '<div class="donut-wrap">' + svg +
+              '<div class="donut-center"><span class="donut-pct">' + pct + '%</span><span class="donut-sub">Played</span></div>' +
+            '</div>' +
+            '<div class="donut-legend">' +
+              '<div class="legend-item"><span class="legend-left"><span class="legend-swatch" style="background:#C5F82A"></span>Decisive wins</span><span class="legend-val">' + decisive + '</span></div>' +
+              '<div class="legend-item"><span class="legend-left"><span class="legend-swatch" style="background:#6E7A6E"></span>Draws</span><span class="legend-val">' + draws + '</span></div>' +
+              '<div class="legend-item"><span class="legend-left"><span class="legend-swatch" style="background:#262E26"></span>Remaining</span><span class="legend-val">' + remaining + '</span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderGoalsByTeamChart(s) {
+        var ranked = s.stats.overallTable.filter(function (r) { return r.gf > 0; })
+          .sort(function (a, b) { return b.gf - a.gf || a.name.localeCompare(b.name); })
+          .slice(0, 8);
+
+        if (!ranked.length) {
+          return '<div class="section-card">' +
+            '<div class="section-head"><div class="section-title-group">' + ICONS.attack + '<h2 class="section-title">Goals by team</h2></div><span class="section-meta">Attack chart</span></div>' +
+            '<div class="empty-note">Team scoring bars appear once goals are logged.</div>' +
+          '</div>';
+        }
+
+        var maxGf = ranked[0].gf || 1;
+        var rowsHtml = ranked.map(function (r, idx) {
+          var w = Math.max(6, Math.round((r.gf / maxGf) * 100));
+          var lead = idx === 0;
+          return '<div class="hbar-row">' +
+            '<div class="hbar-team">' + renderCrest(r.team, 'sm') + '<span class="hbar-name">' + esc(r.name) + '</span></div>' +
+            '<div class="hbar-track"><div class="hbar-fill' + (lead ? ' lead' : '') + '" style="width:' + w + '%"></div></div>' +
+            '<span class="hbar-val' + (lead ? ' lead' : '') + '">' + r.gf + '</span>' +
+          '</div>';
+        }).join('');
+
+        return '<div class="section-card">' +
+          '<div class="section-head"><div class="section-title-group">' + ICONS.attack + '<h2 class="section-title">Goals by team</h2></div><span class="section-meta">Top ' + ranked.length + '</span></div>' +
+          '<div class="hbar-list">' + rowsHtml + '</div>' +
+        '</div>';
+      }
+
       function renderScorerSpotlight(topScorer, teamsById, teamsByName) {
         if (!topScorer) return '';
         var team = lookupTeam(topScorer.teamId, topScorer.teamName, teamsById, teamsByName);
@@ -2309,7 +2616,12 @@
           if (s.stats.topScorers.length) {
             html += renderScorerSpotlight(s.stats.topScorers[0], s.teamsById, s.teamsByName);
           }
-          html += '<div class="stats-grid">' +
+          html += '<div class="charts-grid">' +
+              renderGoalsByRoundChart(s) +
+              renderOutcomesDonut(s) +
+            '</div>' +
+            renderGoalsByTeamChart(s) +
+            '<div class="stats-grid">' +
               renderLeaderboardCard('st-scorers', 'Top scorers', ICONS.goal, s.stats.topScorers, 'Goals', 'No goals logged yet.', s, 5, true) +
               renderLeaderboardCard('st-assists', 'Top assists', ICONS.assist, s.stats.topAssists, 'Assists', 'No assists logged yet.', s, 5, true) +
             '</div>' +
