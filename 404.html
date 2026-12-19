@@ -44,6 +44,20 @@
     }
   </style>
   <script>
+    // Short-link fallback router for /t/<ID> and /j/<TEAM_ID>
+    (function () {
+      var p = window.location.pathname || '';
+      var tMatch = p.match(/^\/t\/([A-Za-z0-9_\-]{4,64})\/?$/);
+      if (tMatch) {
+        window.location.replace('/tournament.html?id=' + encodeURIComponent(tMatch[1]));
+        return;
+      }
+      var jMatch = p.match(/^\/j\/([A-Za-z0-9_\-]{4,64})\/?$/);
+      if (jMatch) {
+        window.location.replace('/join.html?team=' + encodeURIComponent(jMatch[1]));
+        return;
+      }
+    })();
     // Clean URL: strip index.html from address bar for a sleek, clean address
     if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('/index.html')) {
       var clean = window.location.pathname.replace(/\/index\.html$/, '/') + window.location.search + window.location.hash;

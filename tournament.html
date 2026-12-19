@@ -1390,7 +1390,9 @@
         loadTournament(true);
       });
       document.getElementById('shareBtn').addEventListener('click', function () {
-        var url = window.location.href;
+        var url = tournamentId
+          ? window.location.origin + '/t?' + encodeURIComponent(tournamentId)
+          : window.location.href;
         var title = (cachedTournament && cachedTournament.name) ? cachedTournament.name + ' – Turfy' : 'Turfy Tournament';
         if (navigator.share) {
           navigator.share({ title: title, url: url }).catch(function () {});

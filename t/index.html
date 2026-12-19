@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournament Hub – Turfy</title>
+  <meta name="description" content="Follow live tournament scores, standings, knockout bracket, and player stats on Turfy.">
+  <meta property="og:title" content="Live Tournament on Turfy">
+  <meta property="og:description" content="View live scores, group tables, knockout bracket, or register your team on Turfy.">
+  <meta property="og:image" content="https://www.playturfy.com/images/og-share.png?v=2">
+  <meta name="theme-color" content="#0B0D0B">
+  <style>
+    body { margin: 0; background: #0B0D0B; color: #848D84; font-family: -apple-system, BlinkMacSystemFont, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-size: 14px; }
+  </style>
+  <script>
+    (function () {
+      var search = window.location.search || '';
+      var params = new URLSearchParams(search);
+      var id = (params.get('id') || params.get('t') || '').trim();
+      if (!id && search.length > 1) {
+        var bare = search.slice(1).split('&')[0];
+        if (bare && bare.indexOf('=') === -1) {
+          id = decodeURIComponent(bare).trim();
+        }
+      }
+      if (!id && window.location.hash && window.location.hash.length > 1) {
+        id = decodeURIComponent(window.location.hash.slice(1)).trim();
+      }
+      if (id) {
+        window.location.replace('../tournament.html?id=' + encodeURIComponent(id));
+      } else {
+        window.location.replace('../');
+      }
+    })();
+  </script>
+</head>
+<body>Opening tournament...</body>
+</html>
