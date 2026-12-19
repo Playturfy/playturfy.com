@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Tournament Standings &amp; Fixtures – Turfy</title>
+  <meta name="description" content="Live tournament group standings, knockout bracket, and match scores powered by Turfy.">
+  <meta name="theme-color" content="#0B0D0B">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0D0B;
+      --card: #121512;
+      --surface: #171B17;
+      --border: rgba(255, 255, 255, 0.09);
+      --lime: #C6F432;
+      --text: #F4F7F4;
+      --muted: #8E978E;
+      --red: #FF4D6D;
+      --gold: #F5B301;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 11, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar img { height: 30px; width: auto; display: block; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-box {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .pill.lime {
+      color: var(--lime);
+      background: rgba(198, 244, 50, 0.11);
+      border-color: rgba(198, 244, 50, 0.35);
+    }
+    .pill.live {
+      color: #FFFFFF;
+      background: rgba(255, 77, 109, 0.18);
+      border-color: rgba(255, 77, 109, 0.5);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .meta-line {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .champion-banner {
+      margin-top: 16px;
+      background: linear-gradient(105deg, rgba(245, 179, 1, 0.14), rgba(18, 21, 18, 0.95));
+      border: 1px solid rgba(245, 179, 1, 0.42);
+      border-radius: 11px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .champion-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .champion-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: rgba(198, 244, 50, 0.12);
+      color: var(--lime);
+      border-color: rgba(198, 244, 50, 0.35);
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    table.standings {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    table.standings th {
+      text-align: right;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 6px 6px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.standings th:first-child,
+    table.standings td:first-child { text-align: left; width: 26px; }
+    table.standings th:nth-child(2),
+    table.standings td:nth-child(2) { text-align: left; }
+    table.standings td {
+      text-align: right;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+    table.standings td:nth-child(2) {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+    }
+    table.standings tr:last-child td { border-bottom: none; }
+    table.standings td.pts {
+      color: var(--lime);
+      font-weight: 700;
+    }
+    .match-list { display: grid; gap: 9px; }
+    .match-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .match-row.is-live {
+      border-color: rgba(255, 77, 109, 0.55);
+    }
+    .team-side {
+      font-size: 0.86rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .team-side.right { text-align: right; }
+    .team-side.tbd { color: var(--muted); font-weight: 500; }
+    .score-pill {
+      background: #0F120F;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 68px;
+    }
+    .score-pill.done { color: var(--lime); }
+    .score-pill.live { color: #FFFFFF; background: rgba(255, 77, 109, 0.2); border-color: rgba(255, 77, 109, 0.5); }
+    .score-sub {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .state-msg {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(14, 17, 14, 0.96);
+      border-top: 1px solid rgba(198, 244, 50, 0.28);
+      padding: 11px 16px;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+    .sticky-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sticky-copy strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #FFFFFF;
+    }
+    .sticky-copy span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .btn-play-sm {
+      background: #FFFFFF;
+      color: #0B0D0B;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" aria-label="Turfy Home"><img src="assets/brand-logo.svg" alt="Turfy"></a>
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="refreshBtn">Refresh</button>
+        <button type="button" class="btn-ghost" id="shareBtn">Share Link</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot">
+    <div class="state-msg" id="loadingState">Loading live tournament scoreboard...</div>
+  </main>
+
+  <div class="sticky-cta">
+    <div class="sticky-inner">
+      <div class="sticky-copy">
+        <strong>Playing in this tournament?</strong>
+        <span>Track your goals, monthly rank &amp; 50 trophies free on Turfy</span>
+      </div>
+      <a class="btn-play-sm" href="https://play.google.com/store/apps/details?id=com.turfy.matchscorer&referrer=utm_source%3Dweb_tournament" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92z" />
+          <path fill="#34A853" d="M17.205 8.588L13.793 12 3.61 1.814a1.01 1.01 0 0 1 1.012.063l12.583 6.711z" />
+          <path fill="#FBBC04" d="M20.49 10.34l-3.285-1.752L13.793 12l3.412 3.412 3.285-1.752c.78-.416.78-2.904 0-3.32z" />
+          <path fill="#EA4335" d="M3.61 22.186L13.793 12l3.412 3.412-12.583 6.711a1.01 1.01 0 0 1-1.012.063z" />
+        </svg>
+        Google Play
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var tournamentId = (params.get('id') || params.get('t') || '').trim();
+      var root = document.getElementById('appRoot');
+      var activeTab = 'all';
+      var cachedTournament = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function unwrapField(v) {
+        if (!v || typeof v !== 'object') return null;
+        if ('stringValue' in v) return v.stringValue;
+        if ('integerValue' in v) return Number(v.integerValue);
+        if ('doubleValue' in v) return Number(v.doubleValue);
+        if ('booleanValue' in v) return Boolean(v.booleanValue);
+        if ('timestampValue' in v) return v.timestampValue;
+        if ('nullValue' in v) return null;
+        if ('arrayValue' in v) {
+          var vals = (v.arrayValue && v.arrayValue.values) || [];
+          return vals.map(unwrapField);
+        }
+        if ('mapValue' in v) {
+          var fields = (v.mapValue && v.mapValue.fields) || {};
+          var out = {};
+          Object.keys(fields).forEach(function (k) { out[k] = unwrapField(fields[k]); });
+          return out;
+        }
+        return null;
+      }
+
+      function parseDoc(doc) {
+        var fields = doc.fields || {};
+        var data = {};
+        Object.keys(fields).forEach(function (k) { data[k] = unwrapField(fields[k]); });
+        return data;
+      }
+
+      function isGroupRound(round) {
+        var r = String(round || '').toLowerCase();
+        return r.indexOf('group') !== -1 || r === 'round robin';
+      }
+
+      function totalScoreA(m) {
+        var a = Number(m.teamAScore || 0);
+        var b = Number(m.teamBScore || 0);
+        var etA = Number(m.teamAExtraTimeScore || 0);
+        return (m.hasExtraTime && a === b) ? a + etA : a;
+      }
+
+      function totalScoreB(m) {
+        var a = Number(m.teamAScore || 0);
+        var b = Number(m.teamBScore || 0);
+        var etB = Number(m.teamBExtraTimeScore || 0);
+        return (m.hasExtraTime && a === b) ? b + etB : b;
+      }
+
+      function computeGroupTables(teamsById, matches) {
+        var groups = {};
+        matches.forEach(function (m) {
+          if (!isGroupRound(m.round)) return;
+          var gName = m.round || 'Group Stage';
+          if (!groups[gName]) groups[gName] = {};
+          [m.teamAId, m.teamBId].forEach(function (tid) {
+            if (!tid || tid === 'TBD') return;
+            if (!groups[gName][tid]) {
+              groups[gName][tid] = {
+                id: tid,
+                name: (teamsById[tid] && teamsById[tid].name) || tid,
+                p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
+              };
+            }
+          });
+          if (String(m.status || '').toLowerCase() === 'completed') {
+            var rowA = groups[gName][m.teamAId];
+            var rowB = groups[gName][m.teamBId];
+            if (!rowA || !rowB) return;
+            var sa = totalScoreA(m);
+            var sb = totalScoreB(m);
+            rowA.p++; rowB.p++;
+            rowA.gf += sa; rowA.ga += sb;
+            rowB.gf += sb; rowB.ga += sa;
+            if (sa > sb) { rowA.w++; rowA.pts += 3; rowB.l++; }
+            else if (sb > sa) { rowB.w++; rowB.pts += 3; rowA.l++; }
+            else { rowA.d++; rowB.d++; rowA.pts += 1; rowB.pts += 1; }
+          }
+        });
+
+        var result = [];
+        Object.keys(groups).sort().forEach(function (gName) {
+          var rows = Object.keys(groups[gName]).map(function (k) { return groups[gName][k]; });
+          rows.sort(function (a, b) {
+            if (b.pts !== a.pts) return b.pts - a.pts;
+            var gdA = a.gf - a.ga, gdB = b.gf - b.ga;
+            if (gdB !== gdA) return gdB - gdA;
+            return b.gf - a.gf;
+          });
+          result.push({ name: gName, rows: rows });
+        });
+        return result;
+      }
+
+      function findChampion(teamsById, matches) {
+        var finals = matches.filter(function (m) {
+          return String(m.round || '').toLowerCase() === 'final' &&
+                 String(m.status || '').toLowerCase() === 'completed';
+        });
+        if (!finals.length) return null;
+        var f = finals[finals.length - 1];
+        if (f.hasPenalties && Number(f.teamAPenaltyScore || 0) !== Number(f.teamBPenaltyScore || 0)) {
+          var winPenId = Number(f.teamAPenaltyScore || 0) > Number(f.teamBPenaltyScore || 0) ? f.teamAId : f.teamBId;
+          return teamsById[winPenId] ? teamsById[winPenId].name : null;
+        }
+        var sa = totalScoreA(f), sb = totalScoreB(f);
+        if (sa === sb) return null;
+        var winId = sa > sb ? f.teamAId : f.teamBId;
+        return teamsById[winId] ? teamsById[winId].name : null;
+      }
+
+      function renderMatchRow(m, teamsById) {
+        var nameA = m.teamAId === 'TBD' ? 'TBD' : ((teamsById[m.teamAId] && teamsById[m.teamAId].name) || 'TBD');
+        var nameB = m.teamBId === 'TBD' ? 'TBD' : ((teamsById[m.teamBId] && teamsById[m.teamBId].name) || 'TBD');
+        var st = String(m.status || 'scheduled').toLowerCase();
+        var scoreHtml = '';
+        if (st === 'completed') {
+          var penNote = m.hasPenalties
+            ? '<span class="score-sub">Pens ' + Number(m.teamAPenaltyScore || 0) + '-' + Number(m.teamBPenaltyScore || 0) + '</span>'
+            : (m.hasExtraTime ? '<span class="score-sub">AET</span>' : '');
+          scoreHtml = '<div class="score-pill done">' + totalScoreA(m) + ' - ' + totalScoreB(m) + penNote + '</div>';
+        } else if (st === 'live') {
+          scoreHtml = '<div class="score-pill live">' + Number(m.teamAScore || 0) + ' - ' + Number(m.teamBScore || 0) + '<span class="score-sub">LIVE</span></div>';
+        } else {
+          scoreHtml = '<div class="score-pill">vs</div>';
+        }
+        return '<div class="match-row ' + (st === 'live' ? 'is-live' : '') + '">' +
+          '<div class="team-side right ' + (nameA === 'TBD' ? 'tbd' : '') + '">' + esc(nameA) + '</div>' +
+          scoreHtml +
+          '<div class="team-side ' + (nameB === 'TBD' ? 'tbd' : '') + '">' + esc(nameB) + '</div>' +
+        '</div>';
+      }
+
+      function render() {
+        if (!cachedTournament) return;
+        var t = cachedTournament;
+        var teams = Array.isArray(t.teams) ? t.teams : [];
+        var matches = Array.isArray(t.matches) ? t.matches : [];
+        var teamsById = {};
+        teams.forEach(function (tm) { if (tm && tm.id) teamsById[tm.id] = tm; });
+
+        var liveMatches = matches.filter(function (m) { return String(m.status || '').toLowerCase() === 'live'; });
+        var completedCount = matches.filter(function (m) { return String(m.status || '').toLowerCase() === 'completed'; }).length;
+        var isKnockout = String(t.format || '') === 'knockout';
+        var groupTables = isKnockout ? [] : computeGroupTables(teamsById, matches);
+        var champion = findChampion(teamsById, matches);
+
+        var stageOrder = ['Round of 32', 'Round of 16', 'Quarterfinals', 'Semifinals', 'Final'];
+        var knockoutGroups = {};
+        matches.forEach(function (m) {
+          if (!isGroupRound(m.round)) {
+            var r = m.round || 'Knockout';
+            if (!knockoutGroups[r]) knockoutGroups[r] = [];
+            knockoutGroups[r].push(m);
+          }
+        });
+
+        var html = '<div class="hero-box">' +
+          '<div class="badge-row">' +
+            '<span class="pill lime">' + esc(isKnockout ? 'Knockout Cup' : 'Tournament') + '</span>' +
+            (liveMatches.length ? '<span class="pill live"><span class="live-dot"></span> ' + liveMatches.length + ' Live Now</span>' : '') +
+            '<span class="pill">' + teams.length + ' Teams</span>' +
+            '<span class="pill">' + completedCount + '/' + matches.length + ' Played</span>' +
+          '</div>' +
+          '<h1>' + esc(t.name || 'Turfy Tournament') + '</h1>' +
+          '<div class="meta-line">Organized by ' + esc(t.organizerName || 'Organizer') + '</div>' +
+          (champion
+            ? '<div class="champion-banner"><div><div class="champion-label">Tournament Champion</div><div class="champion-name">' + esc(champion) + '</div></div></div>'
+            : '') +
+        '</div>';
+
+        html += '<div class="tabs">' +
+          '<button class="tab-btn ' + (activeTab === 'all' ? 'active' : '') + '" data-tab="all">Overview</button>' +
+          (groupTables.length ? '<button class="tab-btn ' + (activeTab === 'standings' ? 'active' : '') + '" data-tab="standings">Standings</button>' : '') +
+          '<button class="tab-btn ' + (activeTab === 'fixtures' ? 'active' : '') + '" data-tab="fixtures">Fixtures &amp; Bracket</button>' +
+        '</div>';
+
+        if (liveMatches.length && activeTab !== 'standings') {
+          html += '<div class="section-card"><div class="section-title"><span>Live on Pitch</span></div><div class="match-list">' +
+            liveMatches.map(function (m) { return renderMatchRow(m, teamsById); }).join('') +
+          '</div></div>';
+        }
+
+        if (groupTables.length && (activeTab === 'all' || activeTab === 'standings')) {
+          groupTables.forEach(function (g) {
+            html += '<div class="section-card"><div class="section-title"><span>' + esc(g.name) + '</span><span>Pts</span></div>' +
+              '<table class="standings"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>' +
+              g.rows.map(function (r, idx) {
+                var gd = r.gf - r.ga;
+                var gdStr = gd > 0 ? '+' + gd : String(gd);
+                return '<tr><td>' + (idx + 1) + '</td><td>' + esc(r.name) + '</td><td>' + r.p + '</td><td>' + r.w + '</td><td>' + r.d + '</td><td>' + r.l + '</td><td>' + gdStr + '</td><td class="pts">' + r.pts + '</td></tr>';
+              }).join('') +
+              '</tbody></table></div>';
+          });
+        }
+
+        if (activeTab === 'all' || activeTab === 'fixtures') {
+          var orderedStages = stageOrder.filter(function (s) { return knockoutGroups[s]; });
+          Object.keys(knockoutGroups).forEach(function (k) {
+            if (orderedStages.indexOf(k) === -1) orderedStages.push(k);
+          });
+          orderedStages.forEach(function (stage) {
+            html += '<div class="section-card"><div class="section-title"><span>' + esc(stage) + '</span></div><div class="match-list">' +
+              knockoutGroups[stage].map(function (m) { return renderMatchRow(m, teamsById); }).join('') +
+            '</div></div>';
+          });
+
+          var groupMatches = matches.filter(function (m) { return isGroupRound(m.round); });
+          if (groupMatches.length) {
+            html += '<div class="section-card"><div class="section-title"><span>Group Fixtures</span><span>' + groupMatches.length + ' matches</span></div><div class="match-list">' +
+              groupMatches.map(function (m) { return renderMatchRow(m, teamsById); }).join('') +
+            '</div></div>';
+          }
+
+          if (!matches.length) {
+            html += '<div class="section-card"><div class="section-title"><span>Registered Teams (' + teams.length + ')</span></div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              (teams.length
+                ? teams.map(function (tm) { return '<span class="pill">' + esc(tm.name) + '</span>'; }).join('')
+                : '<span class="meta-line">Teams are being added by the organizer.</span>') +
+              '</div></div>';
+          }
+        }
+
+        root.innerHTML = html;
+        Array.prototype.forEach.call(root.querySelectorAll('.tab-btn'), function (btn) {
+          btn.addEventListener('click', function () {
+            activeTab = btn.getAttribute('data-tab');
+            render();
+          });
+        });
+      }
+
+      function loadTournament(forceNetwork) {
+        if (!tournamentId) {
+          root.innerHTML = '<div class="state-msg">Missing tournament ID in link. Ask your tournament organizer for a fresh link.</div>';
+          return;
+        }
+        var cacheKey = 'turfy_tourney_' + tournamentId;
+        if (!forceNetwork) {
+          try {
+            var raw = sessionStorage.getItem(cacheKey);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (Date.now() - parsed.ts < 60000) {
+                cachedTournament = parsed.data;
+                document.title = (cachedTournament.name || 'Tournament') + ' – Live Standings | Turfy';
+                render();
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+
+        root.innerHTML = '<div class="state-msg">Loading live tournament scoreboard...</div>';
+        fetch('https://firestore.googleapis.com/v1/projects/football-45d72/databases/(default)/documents/tournaments/' + encodeURIComponent(tournamentId))
+          .then(function (r) {
+            if (!r.ok) throw new Error('Tournament not found');
+            return r.json();
+          })
+          .then(function (doc) {
+            cachedTournament = parseDoc(doc);
+            document.title = (cachedTournament.name || 'Tournament') + ' – Live Standings | Turfy';
+            try {
+              sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: cachedTournament }));
+            } catch (_) {}
+            render();
+          })
+          .catch(function () {
+            root.innerHTML = '<div class="state-msg">Tournament not found or link has expired.</div>';
+          });
+      }
+
+      document.getElementById('refreshBtn').addEventListener('click', function () {
+        loadTournament(true);
+      });
+      document.getElementById('shareBtn').addEventListener('click', function () {
+        var url = window.location.href;
+        var title = (cachedTournament && cachedTournament.name) ? cachedTournament.name + ' – Live Standings' : 'Turfy Live Tournament';
+        if (navigator.share) {
+          navigator.share({ title: title, url: url }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function () {
+            var b = document.getElementById('shareBtn');
+            b.textContent = 'Copied';
+            setTimeout(function () { b.textContent = 'Share Link'; }, 2000);
+          });
+        }
+      });
+
+      loadTournament(false);
+    })();
+  </script>
+</body>
+</html>
