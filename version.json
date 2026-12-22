@@ -1,11 +1,13 @@
 {
-  "version": "1.6.9",
+  "version": "1.7.0",
   "forceUpdate": false,
   "updateUrl": "https://play.google.com/store/apps/details?id=com.turfy.matchscorer",
   "releaseNotes": [
-    "Monthly Season Ranks: Climb from Rookie to Legend with sculpted 3D rank medals",
-    "Trophy Cabinet: Unlock 50 career and squad missions and pin your top 5 trophies",
-    "Redesigned Shareable Player Card with jersey fonts, rank badge, and cleaner profile",
-    "Automatic teammate match crediting and smoother startup experience"
+    "Knockout Only format and faster 15m default match duration",
+    "Quick-add teams: paste a list from WhatsApp or fill empty slots in one tap",
+    "Redesigned Home cards and Tournaments hub (All, My Cups, Join)",
+    "Live public web scoreboard links with standings, brackets, and stats",
+    "One-tap squad invite links so teammates can claim goals and trophies",
+    "Smoother scrolling, faster loading, security and stability fixes"
   ]
 }
