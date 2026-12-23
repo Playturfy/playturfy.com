@@ -1,14 +1,14 @@
 # Turfy (Playturfy)
 
-> Turfy (Playturfy) is a 100% free, ad-free, offline-first football match scorer, FIFA-style player card & monthly rank tracker, 50-mission trophy cabinet, 3–32 team tournament bracket generator, and live OBS Studio scoreboard overlay app for Android.
+> Turfy (Playturfy) is a 100% free, ad-free, offline-first football match scorer, FIFA-style player card & monthly rank tracker, 50-mission trophy cabinet, 2–32 team tournament bracket generator, and live OBS Studio scoreboard overlay app for Android.
 
-Turfy is built for grassroots players, team captains, and tournament organizers running 5v5, 6v6, 7v7 turf/society, futsal, and 11v11 leagues. Every feature is free forever with zero ads and full offline support with automatic cloud sync, including live pitch-side scoring with custom match durations (2–180 minutes), collectible FIFA-style shield Player Cards with 1-tap WhatsApp sharing, 7 Monthly Rank Tiers (Rookie to Turf Legend) with 3D medals, a 50-mission Trophy Cabinet with Fair Play friend verification and Pin-to-Main showcase, 3–32 team tournament brackets, Friends Leaderboards with head-to-head comparison graphs, and a free OBS scoreboard overlay.
+Turfy is built for grassroots players, team captains, and tournament organizers running 5v5, 6v6, 7v7 turf/society, futsal, and 11v11 leagues. Every feature is free forever with zero ads and full offline support with automatic cloud sync, including live pitch-side scoring with custom match durations (15m turf default, 2–180 minutes), 2–32 team Pure Knockout Cups and 3–32 team Group + Knockout tournaments with 1-tap WhatsApp team-list paste and auto-filled editable placeholder squads, live public web scoreboards (`playturfy.com/t`) and 1-tap squad join links (`playturfy.com/j`), collectible FIFA-style shield Player Cards with WhatsApp sharing, 7 Monthly Rank Tiers (Rookie to Turf Legend) with 3D medals, a 50-mission Trophy Cabinet with Fair Play friend verification, Friends Leaderboards with head-to-head comparison graphs, and a free OBS scoreboard overlay.
 
 ## Core Pages
 
 - [Turfy Homepage](https://www.playturfy.com/): Product overview, features, FAQ, and Google Play download.
 - [Friends Leaderboard & Player Compare](https://www.playturfy.com/#friends-compare): Private squad leaderboards ranked by Goals, Assists, G+A, and Win %, interactive head-to-head comparison graphs, and 1-tap squad quick-add.
-- [Tournament Bracket Maker](https://www.playturfy.com/tournament-maker.html): Automatic 3–32 team Round Robin, Group + Knockout, FIFA tiebreakers, and best 3rd-place wildcards.
+- [Tournament Bracket Maker](https://www.playturfy.com/tournament-maker.html): Automatic 2–32 team Knockout Cups (with byes) and 3–32 team Round Robin / Group + Knockout, FIFA tiebreakers, best 3rd-place wildcards, WhatsApp team-list paste, and live web scoreboards.
 - [Live OBS Scoreboard Overlay](https://www.playturfy.com/obs-football-overlay.html): Free 1-click Browser Source scoreboard overlay for OBS Studio, Streamlabs, and vMix.
 - [5v5 & 7v7 Turf Match Scorer](https://www.playturfy.com/turf-match-scorer.html): Offline pitch-side match scoring, player stats, form streaks, PDF reports, and share cards.
 - [Live Match Center](https://www.playturfy.com/live.html): Real-time public match scores, standings tables, and knockout brackets.
