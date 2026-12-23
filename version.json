@@ -1,13 +1,12 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "forceUpdate": false,
   "updateUrl": "https://play.google.com/store/apps/details?id=com.turfy.matchscorer",
   "releaseNotes": [
-    "Knockout Only format and faster 15m default match duration",
-    "Quick-add teams: paste a list from WhatsApp or fill empty slots in one tap",
-    "Redesigned Home cards and Tournaments hub (All, My Cups, Join)",
-    "Live public web scoreboard links with standings, brackets, and stats",
-    "One-tap squad invite links so teammates can claim goals and trophies",
-    "Smoother scrolling, faster loading, security and stability fixes"
+    "Auto-fill editable players per team when quick-adding or filling tournament slots",
+    "Direct WhatsApp Support, Reset Password, and signed-in account info in Settings",
+    "Loading indicator during Sign Out and cleaner Delete Account screen",
+    "Fixed long team names overflowing in live match events",
+    "Stronger tournament security, atomic team joins, and stale LIVE badge fixes"
   ]
 }
