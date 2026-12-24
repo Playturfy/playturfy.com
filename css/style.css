@@ -2255,9 +2255,11 @@ footer {
 }
 
 .hero-format-pills:has(> :nth-child(3):last-child) {
-  grid-template-columns: repeat(3, auto);
-  width: auto;
-  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
 }
 
 .format-pill {
