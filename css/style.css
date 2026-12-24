@@ -651,6 +651,23 @@ h4 {
   min-width: 0;
 }
 
+.hero-ctas > .btn:only-child {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: auto;
+}
+
+.hero-trust-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+
+.hero-trust-note strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .hero-ios-link {
   font-family: var(--font-display);
   color: #FFFFFF;
@@ -1720,6 +1737,15 @@ footer {
     margin-right: auto;
     gap: 12px;
     margin-bottom: 24px;
+  }
+
+  .hero-ctas > .btn:only-child {
+    justify-self: center;
+    width: 100%;
+  }
+
+  .hero-trust-note {
+    text-align: center;
   }
 
   .btn-play,
