@@ -4,18 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Football Tournament &amp; Bracket Generator App (3–32 Teams) | Turfy</title>
-  <meta name="title" content="Free Football Tournament &amp; Bracket Generator App (3–32 Teams) | Turfy">
+  <title>Free Football Tournament Bracket Generator App (2–32 Teams) | Turfy</title>
+  <meta name="title" content="Free Football Tournament Bracket Generator App (2–32 Teams) | Turfy">
   <meta name="description"
-    content="Generate football tournament brackets, group stage fixtures, and live standings tables for 3 to 32 teams automatically. Supports Round Robin, Group + Knockout, best 3rd-place qualification, and PDF export. 100% free &amp; offline.">
+    content="Free football tournament bracket generator for 2 to 32 teams. Create Pure Knockout Cups with automatic byes or Group + Knockout stages, paste team lists from WhatsApp, auto-fill squads, share a live web scoreboard, and export PDF brackets. 100% free &amp; offline.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.playturfy.com/tournament-maker.html">
+  <link rel="canonical" href="https://www.playturfy.com/tournament-maker">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.playturfy.com/tournament-maker.html">
-  <meta property="og:title" content="Free Football Tournament &amp; Bracket Generator (3–32 Teams) – Turfy">
+  <meta property="og:url" content="https://www.playturfy.com/tournament-maker">
+  <meta property="og:title" content="Free Football Tournament Bracket Generator (2–32 Teams) – Turfy">
   <meta property="og:description"
-    content="Create Round Robin, Group Stage, and Knockout football tournaments with live tables and automatic wildcard qualification. Free forever, works offline.">
+    content="Create 2–32 team Knockout Cups and Group + Knockout football tournaments with WhatsApp team-list paste, auto-filled squads, live public web scoreboards, and PDF brackets. Free forever, works offline.">
   <meta property="og:image" content="https://www.playturfy.com/images/og-share.png">
 
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
@@ -39,8 +39,38 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Turfy – Football Tournament Bracket Generator",
+    "operatingSystem": "Android",
+    "applicationCategory": "SportsApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "ratingCount": "100"
+    },
+    "url": "https://www.playturfy.com/tournament-maker",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.turfy.matchscorer"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best free football tournament bracket generator app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Turfy (Playturfy) is a 100% free, ad-free football tournament bracket generator and live match scorer for Android. It supports 2–32 team Pure Knockout Cups (with automatic byes) and 3–32 team Group + Knockout formats, WhatsApp team-list paste, auto-filled editable squads, live public web scoreboards, Golden Boot leaderboards, and one-tap PDF tournament reports."
+        }
+      },
       {
         "@type": "Question",
         "name": "How do I organize a 28-team (7 groups) football tournament?",
@@ -51,20 +81,31 @@
       },
       {
         "@type": "Question",
-        "name": "What is the best free football tournament bracket generator app?",
+        "name": "Can spectators view live tournament brackets and standings without installing the app?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Turfy is a 100% free football tournament manager and bracket generator app for Android. It supports 3 to 32 teams, automatic Round Robin and Group + Knockout schedules, live standings tables, Golden Boot leaderboards, and one-tap PDF tournament reports with zero ads."
+          "text": "Yes. Every Turfy tournament includes a free public live web scoreboard link (playturfy.com/t) so players and spectators can follow live brackets, group tables, fixtures, and top scorers in any browser with zero app install."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast can I add teams and players to a tournament?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paste a team list directly from WhatsApp (one team per line) or tap Fill Empty Slots, and choose 5, 7, 9, or 11 auto-filled editable players per team so your 5v5, 7v7, or 11v11 tournament can kick off in under a minute."
         }
       }
     ]
   }
   </script>
   <script>
-    // Clean URL: strip index.html from address bar for a sleek, clean address
-    if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('/index.html')) {
-      var clean = window.location.pathname.replace(/\/index\.html$/, '/') + window.location.search + window.location.hash;
-      window.history.replaceState(null, '', clean);
+    // Clean URL: strip .html or /index.html from address bar for sleek URLs
+    if (window.location.protocol !== 'file:') {
+      if (window.location.pathname.endsWith('/index.html')) {
+        window.history.replaceState(null, '', window.location.pathname.replace(/\/index\.html$/, '/') + window.location.search + window.location.hash);
+      } else if (window.location.pathname.endsWith('.html')) {
+        window.history.replaceState(null, '', window.location.pathname.replace(/\.html$/, '') + window.location.search + window.location.hash);
+      }
     }
   </script>
 </head>
@@ -79,8 +120,8 @@
         <ul class="nav-links">
           <li><a href="./">Home</a></li>
           <li><a href="#tournament-calculator">Bracket Calculator</a></li>
-          <li><a href="obs-football-overlay.html">OBS Overlay</a></li>
-          <li><a href="turf-match-scorer.html">Turf Scorer</a></li>
+          <li><a href="obs-football-overlay">OBS Overlay</a></li>
+          <li><a href="turf-match-scorer">Turf Scorer</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -98,8 +139,8 @@
       <ul class="mobile-drawer-links">
         <li><a href="./">Home</a></li>
         <li><a href="#tournament-calculator">Bracket Calculator</a></li>
-        <li><a href="obs-football-overlay.html">OBS Overlay</a></li>
-        <li><a href="turf-match-scorer.html">Turf Scorer</a></li>
+        <li><a href="obs-football-overlay">OBS Overlay</a></li>
+        <li><a href="turf-match-scorer">Turf Scorer</a></li>
       </ul>
     </div>
   </header>
@@ -109,18 +150,19 @@
       <div class="hero-glow"></div>
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="section-tag">3 to 32 Team Tournament Engine</span>
+          <span class="section-tag">2 to 32 Team Tournament Engine</span>
           <h1 class="hero-title">
-            Free Football Tournament &amp; <span class="lime">Bracket Generator.</span>
+            Free Football Tournament <span class="lime">Bracket Generator.</span>
           </h1>
           <p class="hero-desc">
-            Run 3 to 32 team football and futsal tournaments without spreadsheets. Turfy generates Round Robin groups,
-            calculates live standings (PTS, GD, GF), and seeds knockout brackets automatically—even offline.
+            Run 2 to 32 team football, turf, and futsal tournaments without spreadsheets. Build Pure Knockout Cups (with
+            automatic byes) or Group + Knockout stages, paste team lists from WhatsApp with auto-filled editable squads,
+            and share a live public web scoreboard—100% free and offline.
           </p>
           <div class="hero-format-pills">
-            <span class="format-pill"><span class="dot"></span> 3–32 Teams Auto-Seeded</span>
-            <span class="format-pill"><span class="dot"></span> Best 3rd-Place Wildcards</span>
-            <span class="format-pill"><span class="dot"></span> Instant PDF Brackets</span>
+            <span class="format-pill"><span class="dot"></span> 2–32 Teams Knockout &amp; Groups</span>
+            <span class="format-pill"><span class="dot"></span> WhatsApp Team Paste &amp; Auto Squads</span>
+            <span class="format-pill"><span class="dot"></span> Live Web Scoreboard &amp; PDF</span>
           </div>
           <div class="hero-ctas">
             <a href="https://play.google.com/store/apps/details?id=com.turfy.matchscorer&amp;referrer=utm_source=website%26utm_medium=tm_hero"
@@ -217,7 +259,7 @@
     <div class="container">
       <div class="footer-bottom">
         <div>&copy; 2026 Playturfy. <a href="./" class="lime">Back to Homepage</a></div>
-        <div><a href="obs-football-overlay.html">OBS Scoreboard Overlay</a> · <a href="turf-match-scorer.html">Turf
+        <div><a href="obs-football-overlay">OBS Scoreboard Overlay</a> · <a href="turf-match-scorer">Turf
             Match Scorer</a></div>
       </div>
     </div>

@@ -8,11 +8,11 @@ Turfy is built for grassroots players, team captains, and tournament organizers 
 
 - [Turfy Homepage](https://www.playturfy.com/): Product overview, features, FAQ, and Google Play download.
 - [Friends Leaderboard & Player Compare](https://www.playturfy.com/#friends-compare): Private squad leaderboards ranked by Goals, Assists, G+A, and Win %, interactive head-to-head comparison graphs, and 1-tap squad quick-add.
-- [Tournament Bracket Maker](https://www.playturfy.com/tournament-maker.html): Automatic 2–32 team Knockout Cups (with byes) and 3–32 team Round Robin / Group + Knockout, FIFA tiebreakers, best 3rd-place wildcards, WhatsApp team-list paste, and live web scoreboards.
-- [Live OBS Scoreboard Overlay](https://www.playturfy.com/obs-football-overlay.html): Free 1-click Browser Source scoreboard overlay for OBS Studio, Streamlabs, and vMix.
-- [5v5 & 7v7 Turf Match Scorer](https://www.playturfy.com/turf-match-scorer.html): Offline pitch-side match scoring, player stats, form streaks, PDF reports, and share cards.
-- [Live Match Center](https://www.playturfy.com/live.html): Real-time public match scores, standings tables, and knockout brackets.
-- [Football News](https://www.playturfy.com/news.html): Grassroots football updates and tournament news.
+- [Tournament Bracket Maker](https://www.playturfy.com/tournament-maker): Automatic 2–32 team Knockout Cups (with byes) and 3–32 team Round Robin / Group + Knockout, FIFA tiebreakers, best 3rd-place wildcards, WhatsApp team-list paste, and live web scoreboards.
+- [Live OBS Scoreboard Overlay](https://www.playturfy.com/obs-football-overlay): Free 1-click Browser Source scoreboard overlay for OBS Studio, Streamlabs, and vMix.
+- [5v5 & 7v7 Turf Match Scorer](https://www.playturfy.com/turf-match-scorer): Offline pitch-side match scoring, player stats, form streaks, PDF reports, and share cards.
+- [Live Match Center](https://www.playturfy.com/live): Real-time public match scores, standings tables, and knockout brackets.
+- [Football News](https://www.playturfy.com/news): Grassroots football updates and tournament news.
 
 ## International
 
@@ -26,5 +26,5 @@ Turfy is built for grassroots players, team captains, and tournament organizers 
 
 ## Optional
 
-- [Privacy Policy](https://www.playturfy.com/privacy.html): Data handling and user privacy details.
-- [Terms of Service](https://www.playturfy.com/terms.html): Terms governing use of Turfy.
+- [Privacy Policy](https://www.playturfy.com/privacy): Data handling and user privacy details.
+- [Terms of Service](https://www.playturfy.com/terms): Terms governing use of Turfy.
